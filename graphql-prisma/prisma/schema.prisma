@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Book{
+  //@id tells that the id is a unique value,to automatically generate thee id we use @default(uuid())
+
+  id String @id @default(uuid())
+  title String
+  author String
+  createdAt DateTime @default(now())
+  
+}
+
+
+//npx prisma db push: this command does is that it pushes the created db schema to the .env brower and the to neonb
+//npx prisma generate:it creates a The npx prisma generate command reads your database schema file and builds a custom, type-safe database client (Prisma Client) specifically tailored to your exact tables and fields.Key DetailsInput: Your schema.prisma file.Output: TypeScript types and a custom JavaScript query builder.Default Location: Stored inside node_modules/.prisma/client.Main Benefit: Provides instant code autocomplete and prevents database errors while typing code.When to Use: Must be run every single time you change your database structure.Are you running into a specific error with your client, or do you need help adding this to your deployment scripts?
